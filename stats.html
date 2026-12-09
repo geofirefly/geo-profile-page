@@ -33,7 +33,7 @@ a{color:var(--forest)}
 <thead><tr><th>What</th><th class="n">Count</th><th class="n">Of visits</th><th class="cbar">Share</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<p class="foot">A row shows how many sessions reached that part of the page. The page counts a section when about a third of it is on the screen. Small counts move by one or two per visit, so read them by ten. <a href="./">Back to the page</a></p>
+<p class="foot">If a row shows a dash, the counter service was busy. Reload the page in a moment. A row shows how many sessions reached that part of the page. The page counts a section when about a third of it is on the screen. Small counts move by one or two per visit, so read them by ten. <a href="./">Back to the page</a></p>
 </div>
 <script>
 var NS='geofirefly-geo-profile-page';
@@ -67,17 +67,28 @@ function draw(values){
     rows.appendChild(tr);
   });
 }
+function get(key){
+  var url='https://abacus.jasoncameron.dev/get/'+NS+'/'+key;
+  function ask(){
+    return fetch(url,{mode:'cors',cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      return r.json();
+    });
+  }
+  return ask().catch(function(){
+    return new Promise(function(res){setTimeout(res,1200)}).then(ask).catch(function(){return null});
+  });
+}
 function load(){
   var values={};
   var left=PARTS.length;
   PARTS.forEach(function(p){
-    fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+p[0],{mode:'cors',cache:'no-store'})
-      .then(function(r){return r.ok?r.json():null})
+    get(p[0])
       .then(function(j){if(j&&typeof j.value==='number')values[p[0]]=j.value})
       .catch(function(){})
       .then(function(){left--;if(left===0)draw(values)});
   });
-  setTimeout(function(){draw(values)},6000);
+  setTimeout(function(){draw(values)},8000);
 }
 load();
 </script>
