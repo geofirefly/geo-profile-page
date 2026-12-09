@@ -45,6 +45,16 @@ The owner's own words are: the tagline, the intro line, and the observation para
 - Prices, or a way to ask for one.
 - One or two short examples of work, or a client quote.
 
+## Visit numbers
+
+Open https://geofirefly.github.io/geo-profile-page/stats.html to see how many visits the page gets and how many reach each section.
+
+The page counts itself with the free service Abacus. No account, no cookies, no personal data. The counter name is `geofirefly-geo-profile-page`.
+
+One counter is readable on its own, for example: https://abacus.jasoncameron.dev/get/geofirefly-geo-profile-page/visit
+
+Limits: robots and repeated visits from one person also count, so use the numbers to see the trend, not the exact number of people.
+
 ## How to change the page
 
 Open `index.html`. All the text and all the styling are in that one file. Edit, save, commit to `main`. GitHub Pages serves the new version in about a minute.

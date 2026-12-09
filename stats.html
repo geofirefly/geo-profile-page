@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit numbers — Geo Firefly</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<style>
+:root{--forest:#0e2f27;--cream:#f6f1e6;--gold:#d9b463;--ink:#101512;--muted:#5f6459;--line:#d8cdb4;--serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 var(--sans);padding:40px 20px}
+.box{max-width:620px;margin:0 auto}
+h1{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 6px}
+p.lead{color:var(--muted);margin:0 0 28px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15.5px}
+th{background:var(--forest);color:var(--cream);font-weight:600;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+td.p{text-align:right;color:var(--muted);white-space:nowrap}
+.bar{height:6px;background:var(--gold);border-radius:3px;min-width:2px}
+.cellbar{width:38%}
+p.foot{color:var(--muted);font-size:14px;margin:22px 0 0}
+a{color:var(--forest)}
+@media(max-width:520px){.cellbar{display:none}th.cbar,td.cbar{display:none}}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Visit numbers</h1>
+<p class="lead">Counts from your profile page, from the day counting started. A visitor is counted once per browser tab session, so a refresh does not add to the number.</p>
+<table>
+<thead><tr><th>What</th><th class="n">Count</th><th class="n">Of visits</th><th class="cbar">Share</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="foot">A row shows how many sessions reached that part of the page. The page counts a section when about a third of it is on the screen. Small counts move by one or two per visit, so read them by ten. <a href="./">Back to the page</a></p>
+</div>
+<script>
+var NS='geofirefly-geo-profile-page';
+var PARTS=[
+  ['visit','Page opened'],
+  ['hero','Top of the page'],
+  ['help','Help cards'],
+  ['how','How it works'],
+  ['about','About me'],
+  ['contact','Message form']
+];
+function cell(tag,cls,text){var c=document.createElement(tag);if(cls)c.className=cls;if(text!=null)c.textContent=text;return c}
+function draw(values){
+  var rows=document.getElementById('rows');
+  rows.innerHTML='';
+  var base=values.visit||0;
+  PARTS.forEach(function(p){
+    var v=values[p[0]];
+    var tr=document.createElement('tr');
+    tr.appendChild(cell('td',null,p[1]));
+    tr.appendChild(cell('td','n',v==null?'—':v));
+    var share=(v!=null&&base>0)?Math.round(v*100/base)+'%':'—';
+    tr.appendChild(cell('td','p',share));
+    var td=cell('td','cellbar');
+    if(v!=null&&base>0){
+      var b=document.createElement('div');b.className='bar';
+      b.style.width=Math.max(1,Math.round(v*100/base))+'%';
+      td.appendChild(b);
+    }
+    tr.appendChild(td);
+    rows.appendChild(tr);
+  });
+}
+function load(){
+  var values={};
+  var left=PARTS.length;
+  PARTS.forEach(function(p){
+    fetch('https://abacus.jasoncameron.dev/get/'+NS+'/'+p[0],{mode:'cors',cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(j){if(j&&typeof j.value==='number')values[p[0]]=j.value})
+      .catch(function(){})
+      .then(function(){left--;if(left===0)draw(values)});
+  });
+  setTimeout(function(){draw(values)},6000);
+}
+load();
+</script>
+</body>
+</html>

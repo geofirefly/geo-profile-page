@@ -216,5 +216,43 @@ items.forEach(function(el){io.observe(el)});
 setTimeout(showAll,1500);
 }else{showAll()}
 </script>
+<script>
+/* Counting. One small request per visit and per section reached.
+   No cookies, no personal data, no account. Errors are ignored. */
+(function(){
+  var NS='geofirefly-geo-profile-page';
+  function bump(key){
+    try{
+      fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key,{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  function once(key){
+    try{
+      if(sessionStorage.getItem('gf_'+key))return;
+      sessionStorage.setItem('gf_'+key,'1');
+    }catch(e){}
+    bump(key);
+  }
+  function start(){
+    once('visit');
+    var parts=[['.hero','hero'],['#help','help'],['#how','how'],['#about','about'],['#contact','contact']];
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){once(e.target.getAttribute('data-count'));io.unobserve(e.target)}
+        });
+      },{threshold:.35});
+      parts.forEach(function(p){
+        var el=document.querySelector(p[0]);
+        if(el){el.setAttribute('data-count',p[1]);io.observe(el)}
+      });
+    }else{
+      parts.forEach(function(p){once(p[1])});
+    }
+  }
+  if(document.readyState==='complete'){setTimeout(start,600)}
+  else{window.addEventListener('load',function(){setTimeout(start,600)})}
+})();
+</script>
 </body>
 </html>

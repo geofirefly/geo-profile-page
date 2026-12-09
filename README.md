@@ -20,6 +20,22 @@ If the form ever stops, open https://formsubmit.co and activate it again with th
 - About me, your email, and your reply time.
 - The message form.
 
+## Visit numbers
+
+The page counts visits and which sections people reach. It needs no account, sets no cookies and stores nothing about the visitor.
+
+Read the numbers here: https://geofirefly.github.io/geo-profile-page/stats.html
+
+The page sends one small request when it opens, and one more each time a section scrolls into view. A section counts when about a third of it is on the screen. One session counts each thing only once, so a refresh does not add to the number.
+
+The counts come from the free service Abacus (abacus.jasoncameron.dev). The counters are private to the address: nobody can list them, but anyone who knows the name can read one. The name is `geofirefly-geo-profile-page`. Read one counter without changing it, like this:
+
+`https://abacus.jasoncameron.dev/get/geofirefly-geo-profile-page/visit`
+
+The keys are `visit`, `hero`, `help`, `how`, `about` and `contact`.
+
+Limits: a robot that loads the page also counts, so treat the numbers as a rough guide, not an exact count of people. The service is free and has no promise of uptime. If it ever goes down, the page still works; only the numbers stop.
+
 ## How people find the page in search
 
 - The page title is "Geo Firefly — Technical support and advice since 1996".
