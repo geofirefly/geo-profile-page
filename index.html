@@ -29,7 +29,7 @@ h1{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1.05;lett
 .tagline{font-family:var(--serif);font-size:24px;color:var(--muted);margin:14px 0 18px}
 .intro{font-size:19px;max-width:46ch;margin:0}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.button{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-size:16px}
+.button{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
 .primary{background:var(--accent);color:#fff}
 .primary:hover{background:var(--dark)}
 .ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
@@ -56,10 +56,15 @@ h2{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.01em
 .facts li{padding:14px 0;border-bottom:1px solid var(--line)}
 .facts span{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-bottom:4px}
 .facts a{text-decoration:none}
-.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;border-bottom:0}
-.contact-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
-.contact-box h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 8px}
-.contact-box p{color:#4b4740;margin:0 0 18px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;border-bottom:0}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+label{display:block;color:var(--muted);font-size:14px;margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+textarea{resize:vertical}
+.chips{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{border-color:var(--accent);background:var(--soft);color:var(--dark)}
+.fine{font-size:14px;color:var(--muted);margin:10px 0 0}
 .footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0;color:var(--muted);font-size:14px}
 .footer a{text-decoration:none}
 @media(max-width:860px){.hero,.about,.contact{grid-template-columns:1fr;gap:32px}h1{font-size:44px}.cards{grid-template-columns:1fr}h2{font-size:30px}.page{padding:0 20px}}
@@ -78,7 +83,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.01em
 <h1>Geo Firefly</h1>
 <p class="tagline">A billion little things.</p>
 <p class="intro">I give technical support to the people who give technical support. I have done this work since 1996.</p>
-<div class="actions"><a class="button primary" href="mailto:geofirefly419@gmail.com?subject=Message%20for%20Geo%20Firefly">Send a message</a><a class="button ghost" href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></div>
+<div class="actions"><a class="button primary" href="#contact">Send a message</a><a class="button ghost" href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></div>
 <p class="meta">Available for calls and written advice</p>
 </div>
 <div class="hero-card"><span class="monogram large">GF</span><p class="card-name">Geo Firefly</p><p class="card-role">Consultant</p><div class="card-lines"><span></span><span></span><span></span></div></div>
@@ -107,17 +112,29 @@ h2{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.01em
 <section class="section contact" id="contact">
 <div>
 <h2>Send a message</h2>
-<p>Tell me what you need. A few lines are enough.</p>
-<p>Write to <a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a>. Your note comes straight to me.</p>
+<p>A message, feedback on my work, or a suggestion. All three are welcome.</p>
+<p>Use the form. It opens your email app with your note ready. Press send there, and the note comes to me.</p>
+<p>Prefer plain email? Write to <a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a>.</p>
 </div>
-<div class="contact-box">
-<h3>What to include</h3>
-<p>Your name, what you are working on, and the date you need an answer. I will reply within one working day.</p>
-<a class="button primary" href="mailto:geofirefly419@gmail.com?subject=Message%20for%20Geo%20Firefly">Write an email</a>
+<form id="note">
+<label>Your name<input id="n" name="name" autocomplete="name" required></label>
+<label>Your email<input id="e" name="email" type="email" autocomplete="email" required></label>
+<div class="chips" role="group" aria-label="What is this">
+<button type="button" class="chip on" data-k="Message">Message</button>
+<button type="button" class="chip" data-k="Feedback">Feedback</button>
+<button type="button" class="chip" data-k="Suggestion">Suggestion</button>
 </div>
+<label>Your note<textarea id="b" name="note" rows="5" required></textarea></label>
+<button class="button primary" type="submit">Send message</button>
+<p class="fine" id="msg" aria-live="polite"></p>
+</form>
 </section>
 </main>
 <footer class="footer"><span>&copy; 2026 Geo Firefly</span><a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></footer>
 </div>
+<script>
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on')});c.classList.add('on')})});
+document.getElementById('note').addEventListener('submit',function(ev){ev.preventDefault();var k=document.querySelector('.chip.on').getAttribute('data-k');var n=document.getElementById('n').value.trim();var e=document.getElementById('e').value.trim();var b=document.getElementById('b').value.trim();var subject=k+' from '+n;var body='Name: '+n+'\nEmail: '+e+'\nType: '+k+'\n\n'+b;document.getElementById('msg').textContent='Your email app should open now. Press send there.';location.href='mailto:geofirefly419@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
+</script>
 </body>
 </html>
