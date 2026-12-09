@@ -113,28 +113,32 @@ textarea{resize:vertical}
 <div>
 <h2>Send a message</h2>
 <p>A message, feedback on my work, or a suggestion. All three are welcome.</p>
-<p>Use the form. It opens your email app with your note ready. Press send there, and the note comes to me.</p>
+<p>Fill the form and press send. Your note comes to me by email, and I answer within one working day.</p>
 <p>Prefer plain email? Write to <a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a>.</p>
 </div>
-<form id="note">
-<label>Your name<input id="n" name="name" autocomplete="name" required></label>
-<label>Your email<input id="e" name="email" type="email" autocomplete="email" required></label>
+<form action="https://formsubmit.co/geofirefly419@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New note from your profile page">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://geofirefly.github.io/geo-profile-page/thanks.html">
+<input type="hidden" name="Type" id="kind" value="Message">
+<label>Your name<input name="Name" autocomplete="name" required></label>
+<label>Your email<input name="Email" type="email" autocomplete="email" required></label>
 <div class="chips" role="group" aria-label="What is this">
 <button type="button" class="chip on" data-k="Message">Message</button>
 <button type="button" class="chip" data-k="Feedback">Feedback</button>
 <button type="button" class="chip" data-k="Suggestion">Suggestion</button>
 </div>
-<label>Your note<textarea id="b" name="note" rows="5" required></textarea></label>
+<label>Your note<textarea name="Note" rows="6" required></textarea></label>
 <button class="button primary" type="submit">Send message</button>
-<p class="fine" id="msg" aria-live="polite"></p>
+<p class="fine">Your note goes straight to my inbox. I answer within one working day.</p>
 </form>
 </section>
 </main>
 <footer class="footer"><span>&copy; 2026 Geo Firefly</span><a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></footer>
 </div>
 <script>
-Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on')});c.classList.add('on')})});
-document.getElementById('note').addEventListener('submit',function(ev){ev.preventDefault();var k=document.querySelector('.chip.on').getAttribute('data-k');var n=document.getElementById('n').value.trim();var e=document.getElementById('e').value.trim();var b=document.getElementById('b').value.trim();var subject=k+' from '+n;var body='Name: '+n+'\nEmail: '+e+'\nType: '+k+'\n\n'+b;document.getElementById('msg').textContent='Your email app should open now. Press send there.';location.href='mailto:geofirefly419@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.classList.remove('on')});c.classList.add('on');document.getElementById('kind').value=c.getAttribute('data-k')})});
 </script>
 </body>
 </html>
