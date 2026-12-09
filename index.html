@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo Firefly — Consultant</title>
+<meta name="description" content="Geo Firefly gives technical support to the people who give technical support. Send a message.">
+<style>
+:root{--bg:#faf6ef;--panel:#fff;--ink:#1b1a17;--muted:#6f6a60;--line:#e6ddcd;--accent:#2f5d50;--dark:#234840;--soft:#e7efea;--serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--dark)}
+.page{max-width:1120px;margin:0 auto;padding:0 28px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.monogram{display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:50%;font-family:var(--serif)}
+.monogram.small{width:40px;height:40px;font-size:15px}
+.monogram.large{width:104px;height:104px;font-size:38px}
+.brand strong{display:block;font-size:16px;letter-spacing:-.01em}
+.brand small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.nav{display:flex;gap:26px;align-items:center;font-size:15px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.nav .cta{color:var(--dark);border:1px solid var(--accent);border-radius:999px;padding:8px 18px}
+.nav .cta:hover{background:var(--accent);color:#fff}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center;border-bottom:1px solid var(--line);padding:56px 0 72px}
+.eyebrow{margin:0 0 10px;color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:600}
+h1{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.tagline{font-family:var(--serif);font-size:24px;color:var(--muted);margin:14px 0 18px}
+.intro{font-size:19px;max-width:46ch;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.button{display:inline-block;padding:13px 24px;border-radius:999px;text-decoration:none;font-size:16px}
+.primary{background:var(--accent);color:#fff}
+.primary:hover{background:var(--dark)}
+.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.meta{color:var(--muted);font-size:15px;margin:20px 0 0}
+.hero-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:36px 24px;text-align:center}
+.card-name{font-family:var(--serif);font-size:22px;margin:18px 0 0}
+.card-role{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin:6px 0 0}
+.card-lines{display:grid;gap:8px;margin-top:26px}
+.card-lines span{height:6px;border-radius:99px;background:var(--soft)}
+.card-lines span:nth-child(2){width:80%;margin:0 auto}
+.card-lines span:nth-child(3){width:60%;margin:0 auto}
+.section{border-bottom:1px solid var(--line);padding:64px 0}
+.section-head{margin-bottom:34px}
+h2{font-family:var(--serif);font-weight:400;font-size:38px;letter-spacing:-.01em;margin:0 0 8px}
+.section-head p,.about-copy p{color:#4b4740;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card-index{color:var(--accent);font-size:13px;letter-spacing:.12em}
+.card h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:14px 0 8px}
+.card p{color:#4b4740;margin:0;font-size:16px}
+.about{display:grid;grid-template-columns:1.4fr .6fr;gap:56px}
+.about-copy p+p{margin-top:16px}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{padding:14px 0;border-bottom:1px solid var(--line)}
+.facts span{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-bottom:4px}
+.facts a{text-decoration:none}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;border-bottom:0}
+.contact-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+.contact-box h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 8px}
+.contact-box p{color:#4b4740;margin:0 0 18px}
+.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0;color:var(--muted);font-size:14px}
+.footer a{text-decoration:none}
+@media(max-width:860px){.hero,.about,.contact{grid-template-columns:1fr;gap:32px}h1{font-size:44px}.cards{grid-template-columns:1fr}h2{font-size:30px}.page{padding:0 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="topbar">
+<a class="brand" href="#top"><span class="monogram small">GF</span><span><strong>Geo Firefly</strong><small>Consultant</small></span></a>
+<nav class="nav"><a href="#help">Help</a><a href="#about">About</a><a class="cta" href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+<div>
+<p class="eyebrow">Consultant</p>
+<h1>Geo Firefly</h1>
+<p class="tagline">A billion little things.</p>
+<p class="intro">I give technical support to the people who give technical support. I have done this work since 1996.</p>
+<div class="actions"><a class="button primary" href="mailto:geofirefly419@gmail.com?subject=Message%20for%20Geo%20Firefly">Send a message</a><a class="button ghost" href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></div>
+<p class="meta">Available for calls and written advice</p>
+</div>
+<div class="hero-card"><span class="monogram large">GF</span><p class="card-name">Geo Firefly</p><p class="card-role">Consultant</p><div class="card-lines"><span></span><span></span><span></span></div></div>
+</section>
+<section class="section" id="help">
+<div class="section-head"><h2>How I can help</h2><p>Pick the one that fits you. All three start with a message.</p></div>
+<div class="cards">
+<article class="card"><span class="card-index">01</span><h3>Technical support</h3><p>Help with the hard problems your users bring, from someone who has done this since 1996.</p></article>
+<article class="card"><span class="card-index">02</span><h3>Support for support teams</h3><p>Backup for the people who answer the tickets, so the hard cases do not stop them.</p></article>
+<article class="card"><span class="card-index">03</span><h3>The jobs you put off</h3><p>The work that is hard or boring, done for you, so you can get on with the rest.</p></article>
+</div>
+</section>
+<section class="section about" id="about">
+<div class="about-copy">
+<h2>About me</h2>
+<p>One good observation can eliminate several guesses. One wrong assumption can undermine ten conclusions. Verify each step before using it as the foundation for the next.</p>
+<p>I work with people who have a clear goal and too many open questions. My job is to make the next step easy to see.</p>
+<p>I keep advice short and direct. I ask good questions, I give you my honest view, and I say when I am not sure.</p>
+</div>
+<ul class="facts">
+<li><span>Email</span><a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></li>
+<li><span>Reply time</span><strong>I answer new messages within one working day.</strong></li>
+<li><span>Best for</span><strong>Messages, feedback, and suggestions</strong></li>
+</ul>
+</section>
+<section class="section contact" id="contact">
+<div>
+<h2>Send a message</h2>
+<p>Tell me what you need. A few lines are enough.</p>
+<p>Write to <a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a>. Your note comes straight to me.</p>
+</div>
+<div class="contact-box">
+<h3>What to include</h3>
+<p>Your name, what you are working on, and the date you need an answer. I will reply within one working day.</p>
+<a class="button primary" href="mailto:geofirefly419@gmail.com?subject=Message%20for%20Geo%20Firefly">Write an email</a>
+</div>
+</section>
+</main>
+<footer class="footer"><span>&copy; 2026 Geo Firefly</span><a href="mailto:geofirefly419@gmail.com">geofirefly419@gmail.com</a></footer>
+</div>
+</body>
+</html>
