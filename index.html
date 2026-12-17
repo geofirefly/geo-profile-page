@@ -254,5 +254,26 @@ setTimeout(showAll,1500);
   else{window.addEventListener('load',function(){setTimeout(start,600)})}
 })();
 </script>
+<script>
+/* Guard. One click on Send sends one note.
+   Extra clicks while the form sends are ignored. */
+(function(){
+  var f=document.querySelector('form');
+  if(!f)return;
+  var b=f.querySelector('button[type=submit]');
+  var label=b?b.textContent:'';
+  var busy=false;
+  function reset(){
+    busy=false;
+    if(b){b.disabled=false;b.textContent=label}
+  }
+  f.addEventListener('submit',function(e){
+    if(busy){e.preventDefault();return}
+    busy=true;
+    if(b){b.disabled=true;b.textContent='Sending...'}
+  });
+  window.addEventListener('pageshow',reset);
+})();
+</script>
 </body>
 </html>
