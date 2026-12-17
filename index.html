@@ -256,21 +256,39 @@ setTimeout(showAll,1500);
 </script>
 <script>
 /* Guard. One click on Send sends one note.
-   Extra clicks while the form sends are ignored. */
+   Extra clicks while the form sends are ignored.
+   If the service is slow, the button works again after 12 seconds. */
 (function(){
   var f=document.querySelector('form');
   if(!f)return;
   var b=f.querySelector('button[type=submit]');
   var label=b?b.textContent:'';
-  var busy=false;
-  function reset(){
+  var fine=f.querySelector('p.fine');
+  var p=document.createElement('p');
+  p.className='fine';
+  p.textContent='This is taking longer than usual. Your note may be in my inbox already. Wait a minute before you send it again.';
+  p.hidden=true;
+  if(fine&&fine.parentNode){fine.parentNode.insertBefore(p,fine.nextSibling)}
+  else if(b&&b.parentNode){b.parentNode.insertBefore(p,b.nextSibling)}
+  var busy=false,timer=0;
+  function unlock(){
     busy=false;
     if(b){b.disabled=false;b.textContent=label}
+  }
+  function reset(){
+    clearTimeout(timer);
+    unlock();
+    p.hidden=true;
   }
   f.addEventListener('submit',function(e){
     if(busy){e.preventDefault();return}
     busy=true;
+    p.hidden=true;
     if(b){b.disabled=true;b.textContent='Sending...'}
+    timer=setTimeout(function(){
+      unlock();
+      p.hidden=false;
+    },12000);
   });
   window.addEventListener('pageshow',reset);
 })();

@@ -6,10 +6,11 @@ Download the page as one file: https://github.com/geofirefly/geo-profile-page/ra
 
 ## The message form
 
-The form sends a real note to geofirefly419@gmail.com. The visitor types a name, an email and a note, then presses Send. The button sends one note only: extra clicks while the note sends are ignored, and the button shows "Sending..." until the page changes.
+The form sends a real note to geofirefly419@gmail.com. The visitor types a name, an email and a note, then presses Send. The button sends one note only: extra clicks while the note sends are ignored, and the button shows "Sending..." until the page changes. If the send service is slow, the button works again after 12 seconds, and a line asks the visitor to wait a minute before a second send.
 No email app is needed. The note arrives by email with the visitor's address in Reply-To, so you can answer straight away.
 
 It uses the free service FormSubmit (formsubmit.co). The form is active. The first test notes are already in the inbox.
+FormSubmit can be slow, show its own error page, or put a note in the Spam folder. The note still arrives by email. Check Spam too.
 
 If the form ever stops, open https://formsubmit.co and activate it again with the same email address.
 

@@ -25,7 +25,7 @@ This address opens for the owner and from other networks. It needs no sign-in an
 - Three help cards: Technical support, Support for support teams, The jobs you put off.
 - How it works: send a note, read the answer, agree the next step.
 - About, with the owner's observation about guesses and assumptions.
-- A message form that emails the owner, with Message, Feedback and Suggestion tags. A guard stops a double click from sending the note twice.
+- A message form that emails the owner, with Message, Feedback and Suggestion tags. A guard stops a double click from sending the note twice. If the send takes more than 12 seconds, the button returns and a line asks the visitor to wait a minute before a new send.
 
 ## Words that are still drafts
 
